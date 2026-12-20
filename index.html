@@ -16,9 +16,9 @@
   <section class="workspace">
     <div class="controls">
       <div class="tabs" role="tablist">
-        <button class="tab active" data-tab="link"><span>↗</span> رابط</button>
-        <button class="tab" data-tab="text"><span>≡</span> نص</button>
-        <button class="tab" data-tab="image"><span>▧</span> صورة</button>
+        <button type="button" class="tab active" data-tab="link" aria-selected="true"><span>↗</span> رابط</button>
+        <button type="button" class="tab" data-tab="text" aria-selected="false"><span>≡</span> نص</button>
+        <button type="button" class="tab" data-tab="image" aria-selected="false"><span>▧</span> صورة</button>
       </div>
       <div class="panel active" id="panel-link">
         <label for="linkInput">الرابط المراد تحويله</label>
@@ -42,14 +42,14 @@
         <div><label for="sizeSelect">حجم ملف PNG</label><select id="sizeSelect"><option value="256">256 × 256</option><option value="512" selected>512 × 512</option><option value="1024">1024 × 1024</option><option value="2048">2048 × 2048</option></select></div>
         <div><label for="marginSelect">الهامش</label><select id="marginSelect"><option value="2">صغير</option><option value="4" selected>متوسط</option><option value="8">كبير</option></select></div>
       </div>
-      <button id="generateBtn" class="primary">إنشاء QR CODE <span>↙</span></button>
+      <button type="button" id="generateBtn" class="primary">إنشاء QR CODE <span>↙</span></button>
       <p id="status" class="status" aria-live="polite">اختار نوع المحتوى وابدأ.</p>
     </div>
     <aside class="preview-card">
       <div class="preview-head"><span>معاينة الرمز</span><span class="live-dot">● LIVE PREVIEW</span></div>
       <div class="qr-stage"><div id="qrPlaceholder"><div class="placeholder-icon">⌗</div><b>QR CODE</b><small>ستظهر النتيجة هنا</small></div><div id="qrcode" class="hidden"></div></div>
       <div class="preview-foot"><span>PNG IMAGE</span><span id="dimensions">512 × 512 PX</span></div>
-      <button id="downloadBtn" class="download" disabled>↓ تحميل PNG</button>
+      <button type="button" id="downloadBtn" class="download" disabled>↓ تحميل PNG</button>
       <p class="privacy">✦ تتم معالجة النصوص والروابط داخل متصفحك.</p>
     </aside>
   </section>
