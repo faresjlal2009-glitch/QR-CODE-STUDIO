@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111522"><meta name="description" content="حوّل الروابط والنصوص والصور إلى QR Code وحمّلها PNG مجاناً."><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="QR Studio"><title>QR CODE STUDIO</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="apple-touch-icon" href="assets/icon-192.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><img src="assets/logo.svg" alt="QR Code Studio"></a>
+  <div class="header-actions"><button id="installBtn" class="install-btn" hidden>＋ تثبيت التطبيق</button><span class="free-tag">FREE TOOL</span></div>
+</header>
+<main class="shell">
+  <section class="intro"><span class="eyebrow">SIMPLE. FAST. FREE.</span><h1>حوّل أي محتوى إلى <em>QR Code</em></h1><p>ارفع صورة أو أدخل رابط أو اكتب نصاً، واحصل على رمز QR جاهز للتحميل.</p></section>
+  <section class="workspace">
+    <div class="controls">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="link"><span>↗</span> رابط</button>
+        <button class="tab" data-tab="text"><span>≡</span> نص</button>
+        <button class="tab" data-tab="image"><span>▧</span> صورة</button>
+      </div>
+      <div class="panel active" id="panel-link">
+        <label for="linkInput">الرابط المراد تحويله</label>
+        <input id="linkInput" type="url" placeholder="https://example.com" dir="ltr">
+        <small>أدخل رابطاً كاملاً يبدأ بـ https:// أو http://</small>
+      </div>
+      <div class="panel" id="panel-text">
+        <label for="textInput">اكتب النص</label>
+        <textarea id="textInput" rows="5" placeholder="اكتب أي نص تريد مشاركته..."></textarea>
+        <small>يمكن أن يكون النص رسالة أو بيانات تواصل أو أي محتوى نصي.</small>
+      </div>
+      <div class="panel" id="panel-image">
+        <label>ارفع صورة للمعاينة</label>
+        <label class="upload" for="imageFile"><span class="upload-icon">＋</span><b>اختار صورة من جهازك</b><small>PNG أو JPG أو WEBP</small><input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        <div id="imagePreviewWrap" class="image-preview hidden"><img id="imagePreview" alt="معاينة الصورة"><span id="imageName"></span></div>
+        <label for="imageUrl" class="url-label">رابط الصورة العام</label>
+        <input id="imageUrl" type="url" placeholder="https://example.com/image.png" dir="ltr">
+        <small class="notice">مهم: اختيار الصورة من جهازك يعرض معاينة فقط. لكي يفتحها أي شخص عند مسح QR، ارفعها أولاً إلى خدمة استضافة صور وانسخ رابطها العام هنا. الموقع لا يرفع الصور إلى الإنترنت تلقائياً.</small>
+      </div>
+      <div class="options">
+        <div><label for="sizeSelect">حجم ملف PNG</label><select id="sizeSelect"><option value="256">256 × 256</option><option value="512" selected>512 × 512</option><option value="1024">1024 × 1024</option><option value="2048">2048 × 2048</option></select></div>
+        <div><label for="marginSelect">الهامش</label><select id="marginSelect"><option value="2">صغير</option><option value="4" selected>متوسط</option><option value="8">كبير</option></select></div>
+      </div>
+      <button id="generateBtn" class="primary">إنشاء QR CODE <span>↙</span></button>
+      <p id="status" class="status" aria-live="polite">اختار نوع المحتوى وابدأ.</p>
+    </div>
+    <aside class="preview-card">
+      <div class="preview-head"><span>معاينة الرمز</span><span class="live-dot">● LIVE PREVIEW</span></div>
+      <div class="qr-stage"><div id="qrPlaceholder"><div class="placeholder-icon">⌗</div><b>QR CODE</b><small>ستظهر النتيجة هنا</small></div><div id="qrcode" class="hidden"></div></div>
+      <div class="preview-foot"><span>PNG IMAGE</span><span id="dimensions">512 × 512 PX</span></div>
+      <button id="downloadBtn" class="download" disabled>↓ تحميل PNG</button>
+      <p class="privacy">✦ تتم معالجة النصوص والروابط داخل متصفحك.</p>
+    </aside>
+  </section>
+  <section class="steps"><div><b>01</b><span><strong>اختار المحتوى</strong><small>رابط أو نص أو صورة</small></span></div><div><b>02</b><span><strong>أنشئ الرمز</strong><small>معاينة فورية</small></span></div><div><b>03</b><span><strong>حمّل PNG</strong><small>جاهز للاستخدام</small></span></div></section>
+</main>
+<footer>QR CODE STUDIO <span>— أداة مجانية وبسيطة</span></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="app.js"></script><script src="pwa.js"></script>
+</body></html>
